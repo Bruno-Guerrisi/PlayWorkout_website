@@ -290,6 +290,43 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 })();
 
+// ─── COMING SOON POPUP ─────────────────────────────────────────────
+(function initComingSoonPopup() {
+  const overlay  = document.getElementById('comingSoonPopup');
+  const closeBtn = document.getElementById('popupClose');
+  if (!overlay) return;
+
+  function openPopup() {
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePopup() {
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Trigger on all store buttons (download section + hero actions)
+  document.querySelectorAll('.store-btn, .hero__actions .btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      openPopup();
+    });
+  });
+
+  closeBtn.addEventListener('click', closePopup);
+
+  // Close on backdrop click
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) closePopup();
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closePopup();
+  });
+})();
+
 // ─── MEASURE BAR ANIMATION FALLBACK ───────────────────────────────
 // Trigger bar width via CSS custom property when visible
 const measureObserver = new IntersectionObserver((entries) => {
