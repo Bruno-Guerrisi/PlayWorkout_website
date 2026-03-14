@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayWorkout — Il tuo personal trainer digitale</title>
+  <meta name="description" content="PlayWorkout è l'app gratuita per pianificare i tuoi allenamenti, tracciare le misure corporee e condividere schede in modalità Coach. Disponibile su iOS e Android." />
+  <link rel="icon" type="image/png" href="img/LogoAppPng.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ── NAV ─────────────────────────────────────────────────── -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <div class="nav__logo">
+        <img src="img/LogoAppPng.png" alt="PlayWorkout" class="nav__logo-img">
+        <span class="nav__logo-text">PlayWorkout</span>
+      </div>
+      <ul class="nav__links">
+        <li><a href="#features" data-i18n="nav.features">Funzioni</a></li>
+        <li><a href="#workout" data-i18n="nav.workout">Allenamento</a></li>
+        <li><a href="#coach" data-i18n="nav.coach">Coach Mode</a></li>
+        <li><a href="#free" data-i18n="nav.free">Gratuita</a></li>
+      </ul>
+      <a href="#download" class="btn btn--primary nav__cta" data-i18n="nav.cta">Scarica Gratis</a>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="it">IT</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ────────────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero__glow hero__glow--left"></div>
+    <div class="hero__glow hero__glow--right"></div>
+
+    <div class="hero__content">
+      <div class="hero__text">
+        <div class="hero__badge reveal">
+          <span class="badge__dot"></span>
+          <span data-i18n="hero.badge">100% Gratuita · iOS &amp; Android</span>
+        </div>
+        <h1 class="hero__title reveal reveal--delay-1" data-i18n-html="hero.title">
+          Il tuo personal<br />
+          <span class="gradient-text">trainer digitale</span>
+        </h1>
+        <p class="hero__sub reveal reveal--delay-2" data-i18n="hero.sub">
+          Crea schede personalizzate, allenati con il playback guidato,
+          traccia le tue misure e condividi i programmi in modalità Coach.
+          Tutto offline. Tutto gratis.
+        </p>
+        <div class="hero__actions reveal reveal--delay-3">
+          <a href="#download" class="btn btn--primary btn--lg">
+            <i class="fa-brands fa-apple"></i>
+            App Store
+          </a>
+          <a href="#download" class="btn btn--outline btn--lg">
+            <i class="fa-brands fa-google-play"></i>
+            Google Play
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__phone reveal reveal--delay-2">
+        <img src="mokup/transparent/home.png" alt="PlayWorkout Home" class="mockup-img mockup-img--hero">
+      </div>
+    </div>
+
+    <div class="hero__scroll-hint">
+      <span data-i18n="hero.scroll">Scopri</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ── FEATURE GRID ─────────────────────────────────────────── -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow reveal" data-i18n="features.eyebrow">Tutto in un'app</span>
+        <h2 class="section__title reveal" data-i18n-html="features.title">Ogni strumento che ti serve,<br /><span class="gradient-text">senza pagare nulla</span></h2>
+      </div>
+
+      <div class="features__grid">
+        <div class="feature-card reveal">
+          <div class="feature-card__icon">🏋️</div>
+          <h3 data-i18n="features.card1.title">Schede personalizzate</h3>
+          <p data-i18n="features.card1.desc">Crea giorni di allenamento con esercizi, serie, ripetizioni e tempi di recupero. Organizza tutto con drag &amp; drop.</p>
+        </div>
+        <div class="feature-card reveal reveal--delay-1">
+          <div class="feature-card__icon">▶️</div>
+          <h3 data-i18n="features.card2.title">Playback guidato</h3>
+          <p data-i18n="features.card2.desc">Allenati con una guida passo-passo. Timer di recupero automatico, HIIT e timer per esercizi a tempo.</p>
+        </div>
+        <div class="feature-card reveal reveal--delay-2">
+          <div class="feature-card__icon">🍽️</div>
+          <h3 data-i18n="features.card3.title">Piano alimentare</h3>
+          <p data-i18n="features.card3.desc">Pianifica i pasti con macro-nutrienti dettagliati. Tieni traccia di proteine, carboidrati e grassi.</p>
+        </div>
+        <div class="feature-card reveal reveal--delay-3">
+          <div class="feature-card__icon">📏</div>
+          <h3 data-i18n="features.card4.title">Misure corporee</h3>
+          <p data-i18n="features.card4.desc">Registra peso e misure in cm per ogni zona del corpo. Visualizza i progressi nel tempo.</p>
+        </div>
+        <div class="feature-card reveal reveal--delay-1">
+          <div class="feature-card__icon">👨‍🏫</div>
+          <h3 data-i18n="features.card5.title">Coach Mode</h3>
+          <p data-i18n="features.card5.desc">Sei un personal trainer? Crea schede per i tuoi atleti e condividile con un codice univoco sicuro.</p>
+        </div>
+        <div class="feature-card reveal reveal--delay-2">
+          <div class="feature-card__icon">☁️</div>
+          <h3 data-i18n="features.card6.title">Backup cloud</h3>
+          <p data-i18n="features.card6.desc">I tuoi dati sono sempre al sicuro. Backup automatico cifrato ogni giorno su cloud privato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WORKOUT SECTION ──────────────────────────────────────── -->
+  <section class="section workout" id="workout">
+    <div class="container">
+      <div class="split">
+        <div class="split__phone reveal">
+          <img src="mokup/transparent/scheda_esercizio.png" alt="Scheda Esercizio" class="mockup-img mockup-img--dual">
+        </div>
+
+        <div class="split__text reveal reveal--delay-1">
+          <span class="section__eyebrow" data-i18n="workout.eyebrow">Schede di allenamento</span>
+          <h2 data-i18n-html="workout.title">Organizza il tuo<br /><span class="gradient-text">programma completo</span></h2>
+          <p data-i18n="workout.desc">Costruisci schede multi-giornaliere con tutti i dettagli che ti servono. Ogni esercizio ha serie, ripetizioni, peso e tempo di recupero configurabili.</p>
+          <ul class="check-list">
+            <li data-i18n="workout.li1">Drag &amp; drop per riordinare gli esercizi</li>
+            <li data-i18n="workout.li2">Autocomplete con oltre 100 esercizi predefiniti</li>
+            <li data-i18n="workout.li3">Supporto per esercizi a tempo (HIIT, plank, cardio)</li>
+            <li data-i18n="workout.li4">Archivio schede consultabili in qualsiasi momento</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PLAYBACK SECTION ─────────────────────────────────────── -->
+  <section class="section playback" id="playback">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow reveal" data-i18n="playback.eyebrow">Modalità allenamento</span>
+        <h2 class="section__title reveal" data-i18n-html="playback.title">Allenati con la guida<br /><span class="gradient-text">passo dopo passo</span></h2>
+        <p class="section__desc reveal" data-i18n="playback.desc">Premi Play e lascia che PlayWorkout ti guidi attraverso ogni serie. Nessuna distrazione — pensa solo ad allenarti.</p>
+      </div>
+
+      <div class="playback-flow reveal">
+        <div class="flow-step">
+          <div class="flow-step__num">01</div>
+          <div class="flow-step__icon">▶️</div>
+          <div class="flow-step__title" data-i18n="playback.step1.title">Premi Play</div>
+          <div class="flow-step__desc" data-i18n="playback.step1.desc">Seleziona il giorno e avvia il playback guidato</div>
+          <div class="flow-step__arrow">→</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step__num">02</div>
+          <div class="flow-step__icon">💪</div>
+          <div class="flow-step__title" data-i18n="playback.step2.title">Esegui la serie</div>
+          <div class="flow-step__desc" data-i18n="playback.step2.desc">Vedi peso e reps, segna la serie completata</div>
+          <div class="flow-step__arrow">→</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step__num">03</div>
+          <div class="flow-step__icon">⏱️</div>
+          <div class="flow-step__title" data-i18n="playback.step3.title">Timer recupero</div>
+          <div class="flow-step__desc" data-i18n="playback.step3.desc">Conto alla rovescia automatico tra una serie e l'altra</div>
+          <div class="flow-step__arrow">→</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step__num">04</div>
+          <div class="flow-step__icon">✅</div>
+          <div class="flow-step__title" data-i18n="playback.step4.title">Avanza automatico</div>
+          <div class="flow-step__desc" data-i18n="playback.step4.desc">All'allo del timer passa all'esercizio successivo</div>
+          <div class="flow-step__arrow"></div>
+        </div>
+      </div>
+
+      <div class="playback-demo reveal reveal--delay-1">
+        <img src="mokup/transparent/playback.png" alt="Playback guidato" class="mockup-img mockup-img--dual">
+        <div class="playback-tags">
+          <div class="tag reveal reveal--delay-1" data-i18n="playback.tag1">⚡ Notifiche di fine recupero</div>
+          <div class="tag reveal reveal--delay-2" data-i18n="playback.tag2">🎵 Vibrazione al completamento</div>
+          <div class="tag reveal reveal--delay-3" data-i18n="playback.tag3">📱 Funziona in background</div>
+          <div class="tag reveal reveal--delay-1" data-i18n="playback.tag4">🔄 HIIT timer integrato</div>
+          <div class="tag reveal reveal--delay-2" data-i18n="playback.tag5">⏭️ Skip e riavvio rapido</div>
+          <div class="tag reveal reveal--delay-3" data-i18n="playback.tag6">📋 Coda esercizi visibile</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MEASUREMENTS SECTION ────────────────────────────────── -->
+  <section class="section measurements" id="measurements">
+    <div class="container">
+      <div class="split split--reverse">
+        <div class="split__text reveal">
+          <span class="section__eyebrow" data-i18n="measures.eyebrow">Misure corporee</span>
+          <h2 data-i18n-html="measures.title">Traccia i tuoi<br /><span class="gradient-text">progressi reali</span></h2>
+          <p data-i18n="measures.desc">Registra il peso e le misure di ogni parte del corpo dopo ogni sessione. Guarda i cambiamenti nel tempo e rimani motivato.</p>
+          <div class="measure-list">
+            <div class="measure-item reveal reveal--delay-1">
+              <div class="measure-item__label" data-i18n="measures.chest">Petto</div>
+              <div class="measure-item__bar">
+                <div class="measure-item__fill" style="--w: 82%"></div>
+              </div>
+              <div class="measure-item__val">104 cm</div>
+            </div>
+            <div class="measure-item reveal reveal--delay-2">
+              <div class="measure-item__label" data-i18n="measures.waist">Vita</div>
+              <div class="measure-item__bar">
+                <div class="measure-item__fill measure-item__fill--green" style="--w: 62%"></div>
+              </div>
+              <div class="measure-item__val">79 cm</div>
+            </div>
+            <div class="measure-item reveal reveal--delay-3">
+              <div class="measure-item__label" data-i18n="measures.thigh">Coscia</div>
+              <div class="measure-item__bar">
+                <div class="measure-item__fill" style="--w: 70%"></div>
+              </div>
+              <div class="measure-item__val">58 cm</div>
+            </div>
+            <div class="measure-item reveal reveal--delay-1">
+              <div class="measure-item__label" data-i18n="measures.arm">Braccio</div>
+              <div class="measure-item__bar">
+                <div class="measure-item__fill measure-item__fill--green" style="--w: 45%"></div>
+              </div>
+              <div class="measure-item__val">38 cm</div>
+            </div>
+          </div>
+          <div class="weight-badge reveal reveal--delay-2">
+            <span class="weight-badge__icon">⚖️</span>
+            <div>
+              <div class="weight-badge__val">78.4 kg</div>
+              <div class="weight-badge__label" data-i18n="measures.weightlabel">Peso attuale · −3.2 kg dal primo accesso</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split__phone reveal reveal--delay-1">
+          <img src="mokup/transparent/misure.png" alt="Misure corporee" class="mockup-img mockup-img--single">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COACH MODE ───────────────────────────────────────────── -->
+  <section class="section coach" id="coach">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow reveal" data-i18n="coach.eyebrow">Coach Mode</span>
+        <h2 class="section__title reveal" data-i18n-html="coach.title">Per i personal trainer.<br /><span class="gradient-text">Professionale e sicuro.</span></h2>
+        <p class="section__desc reveal" data-i18n="coach.desc">Attiva la Coach Mode nelle impostazioni e gestisci i tuoi atleti direttamente dal telefono. Crea schede personalizzate e condividile con un codice univoco cifrato.</p>
+      </div>
+
+      <div class="coach-showcase reveal">
+        <img src="mokup/transparent/coach_mode.png" alt="Coach Mode Preview" class="mockup-img mockup-img--coach">
+      </div>
+
+      <div class="coach-layout">
+        <div class="coach-steps reveal">
+          <div class="coach-step">
+            <div class="coach-step__num">1</div>
+            <div class="coach-step__content">
+              <h4 data-i18n="coach.step1.title">Attiva la Coach Mode</h4>
+              <p data-i18n="coach.step1.desc">Un semplice toggle nelle Impostazioni. Gratuita, nessun account extra.</p>
+            </div>
+          </div>
+          <div class="coach-step">
+            <div class="coach-step__num">2</div>
+            <div class="coach-step__content">
+              <h4 data-i18n="coach.step2.title">Crea la scheda per l'atleta</h4>
+              <p data-i18n="coach.step2.desc">Stessa interfaccia intuitiva. Aggiungi giorni, esercizi e dettagli.</p>
+            </div>
+          </div>
+          <div class="coach-step">
+            <div class="coach-step__num">3</div>
+            <div class="coach-step__content">
+              <h4 data-i18n="coach.step3.title">Esporta con codice univoco</h4>
+              <p data-i18n="coach.step3.desc">La scheda viene cifrata con AES-256 e caricata su cloud con un codice di 8 caratteri.</p>
+            </div>
+          </div>
+          <div class="coach-step">
+            <div class="coach-step__num">4</div>
+            <div class="coach-step__content">
+              <h4 data-i18n="coach.step4.title">L'atleta inserisce il codice</h4>
+              <p data-i18n="coach.step4.desc">Digita il codice nell'app, la scheda viene scaricata e verificata. Sicura e pronta all'uso.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-demo reveal reveal--delay-1">
+          <div class="coach-export-card">
+            <div class="coach-export-card__header">
+              <span class="coach-export-card__icon">👨‍🏫</span>
+              <span data-i18n="coach.export.header">Export scheda</span>
+            </div>
+            <div class="coach-export-card__plan">
+              <span class="plan-tag" data-i18n="coach.export.plan">Scheda Ipertrofia 3gg</span>
+              <span class="plan-detail" data-i18n="coach.export.detail">Marco Rossi · Scade 30 gg</span>
+            </div>
+            <div class="coach-export-card__code-label" data-i18n="coach.export.codelabel">Codice di importazione</div>
+            <div class="coach-export-card__code" id="codeDisplay">
+              <span id="codeChar0" class="code-char">A</span>
+              <span id="codeChar1" class="code-char">3</span>
+              <span id="codeChar2" class="code-char">x</span>
+              <span id="codeChar3" class="code-char">K</span>
+              <span id="codeChar4" class="code-char">9</span>
+              <span id="codeChar5" class="code-char">m</span>
+              <span id="codeChar6" class="code-char">Z</span>
+              <span id="codeChar7" class="code-char">2</span>
+            </div>
+            <div class="coach-export-card__security">
+              <span class="security-badge">🔒 AES-256 cifrato</span>
+              <span class="security-badge">✓ Hash verificato</span>
+            </div>
+            <button class="mock-share-btn" data-i18n="coach.export.share">Condividi codice →</button>
+          </div>
+
+          <div class="coach-import-card">
+            <div class="coach-import-card__header" data-i18n="coach.import.header">Importa scheda</div>
+            <div class="coach-import-input" id="importInput">
+              <span class="import-placeholder" id="importPlaceholder" data-i18n="coach.import.placeholder">Inserisci il codice...</span>
+              <span class="import-typed" id="importTyped"></span>
+              <span class="import-cursor"></span>
+            </div>
+            <div class="import-status" id="importStatus"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coach-features reveal">
+        <div class="coach-feature">
+          <span class="coach-feature__icon">👥</span>
+          <span data-i18n="coach.feat1">Gestione multi-atleta</span>
+        </div>
+        <div class="coach-feature">
+          <span class="coach-feature__icon">🔒</span>
+          <span data-i18n="coach.feat2">Cifratura AES-256</span>
+        </div>
+        <div class="coach-feature">
+          <span class="coach-feature__icon">⏰</span>
+          <span data-i18n="coach.feat3">Codice con scadenza</span>
+        </div>
+        <div class="coach-feature">
+          <span class="coach-feature__icon">🔄</span>
+          <span data-i18n="coach.feat4">Max 5 export al giorno</span>
+        </div>
+        <div class="coach-feature">
+          <span class="coach-feature__icon">✅</span>
+          <span data-i18n="coach.feat5">Verifica integrità SHA-256</span>
+        </div>
+        <div class="coach-feature">
+          <span class="coach-feature__icon">📱</span>
+          <span data-i18n="coach.feat6">Funziona offline</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FREE SECTION ─────────────────────────────────────────── -->
+  <section class="section free" id="free">
+    <div class="container">
+      <div class="free__inner reveal">
+        <div class="free__badge" data-i18n="free.badge">🎁 Completamente gratuita</div>
+        <h2 class="free__title" data-i18n-html="free.title">Nessun abbonamento.<br /><span class="gradient-text">Nessuna pubblicità.</span></h2>
+        <p class="free__desc" data-i18n="free.desc">PlayWorkout è gratuita al 100% — tutte le funzionalità, nessun paywall. La Coach Mode è inclusa gratuitamente, con possibile piano premium in futuro — verrai avvisato in anticipo.</p>
+        <div class="free__grid">
+          <div class="free__item">
+            <span>✅</span>
+            <span data-i18n="free.item1">Schede illimitate</span>
+          </div>
+          <div class="free__item">
+            <span>✅</span>
+            <span data-i18n="free.item2">Backup cloud incluso</span>
+          </div>
+          <div class="free__item">
+            <span>✅</span>
+            <span data-i18n="free.item3">Coach Mode gratuita</span>
+          </div>
+          <div class="free__item">
+            <span>✅</span>
+            <span data-i18n="free.item4">Dati sempre tuoi</span>
+          </div>
+          <div class="free__item">
+            <span>✅</span>
+            <span data-i18n="free.item5">Nessuna pubblicità</span>
+          </div>
+          <div class="free__item">
+            <span>✅</span>
+            <span data-i18n="free.item6">Privacy totale</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DOWNLOAD ─────────────────────────────────────────────── -->
+  <section class="section download" id="download">
+    <div class="container">
+      <div class="download__inner reveal">
+        <h2 class="download__title" data-i18n-html="download.title">Inizia oggi.<br /><span class="gradient-text">È gratis.</span></h2>
+        <p class="download__sub" data-i18n="download.sub">Disponibile su iOS e Android. I tuoi dati rimangono sul tuo dispositivo.</p>
+        <div class="download__btns">
+          <a href="#" class="store-btn">
+            <i class="fa-brands fa-apple store-btn__icon"></i>
+            <div>
+              <div class="store-btn__small" data-i18n="download.apple.small">Scarica su</div>
+              <div class="store-btn__name">App Store</div>
+            </div>
+          </a>
+          <a href="#" class="store-btn">
+            <i class="fa-brands fa-google-play store-btn__icon"></i>
+            <div>
+              <div class="store-btn__small" data-i18n="download.gplay.small">Disponibile su</div>
+              <div class="store-btn__name">Google Play</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ───────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__logo">
+            <img src="img/LogoAppPng.png" alt="PlayWorkout" class="footer__logo-img">
+            PlayWorkout
+          </span>
+          <p data-i18n="footer.tagline">Il tuo personal trainer digitale. Offline-first, privacy-first.</p>
+        </div>
+        <div class="footer__links">
+          <a href="#" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="#" data-i18n="footer.terms">Termini di servizio</a>
+          <a href="#" data-i18n="footer.contact">Contatti</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span data-i18n="footer.copyright">© 2026 PlayWorkout. Tutti i diritti riservati.</span>
+        <span>Made with ❤️ in Italy</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
