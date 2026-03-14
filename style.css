@@ -25,7 +25,7 @@
   --transition:   0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
 body {
   font-family: var(--font);
@@ -861,6 +861,7 @@ p  { color: var(--text-muted); line-height: 1.7; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 24px;
+  overflow: hidden;
 }
 .coach-export-card__header {
   display: flex;
@@ -899,7 +900,10 @@ p  { color: var(--text-muted); line-height: 1.7; }
   margin-bottom: 16px;
 }
 .code-char {
-  width: 40px; height: 48px;
+  flex: 1;
+  min-width: 28px;
+  max-width: 40px;
+  height: 48px;
   background: var(--bg);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-xs);
@@ -911,6 +915,10 @@ p  { color: var(--text-muted); line-height: 1.7; }
   color: var(--primary);
   font-family: 'Courier New', monospace;
   transition: all 0.3s;
+}
+@media (max-width: 400px) {
+  .coach-export-card__code { gap: 3px; }
+  .code-char { height: 40px; font-size: 1rem; }
 }
 .code-char.animating {
   border-color: var(--primary);
@@ -1209,3 +1217,78 @@ p  { color: var(--text-muted); line-height: 1.7; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--card-2); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ─── COMING SOON POPUP ─────────────────────────────────────────── */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  padding: 24px;
+}
+.popup-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.popup {
+  background: var(--card);
+  border: 1px solid rgba(247, 117, 46, 0.3);
+  border-radius: var(--radius);
+  padding: 48px 36px 40px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  transform: scale(0.88) translateY(24px);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.popup-overlay.active .popup {
+  transform: scale(1) translateY(0);
+}
+.popup__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.popup__close:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.popup__icon {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+  display: block;
+}
+.popup__title {
+  color: var(--white);
+  margin-bottom: 14px;
+  font-size: 1.4rem;
+}
+.popup__desc {
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
